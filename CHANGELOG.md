@@ -4,7 +4,7 @@
 
 First public version, rewritten after the dltHub team hackathon on 2026-12-10.
 
-- Setup happens in the terminal before Claude starts, so skills and the workspace MCP server load.
+- Works with any coding agent the dltHub AI Workbench supports (Claude Code, Cursor, Codex, Cortex Code). The agent sets up the workspace itself in STEP 0, then asks for one restart so skills and the workspace MCP server load.
 - The agent must use the installed Workbench skills, not read and imitate SKILL.md files.
 - Secrets rules: credentials go in `.dlt/*.secrets.toml`, never into the chat, and the agent never prints connection strings.
 - One named `playground` destination for raw data and the model, locally and on dltHub.

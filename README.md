@@ -2,7 +2,7 @@
 
 Build your own 2026 Wrapped from your own data: Strava, a Garmin export, your Spotify history, GitHub, your coding-agent logs, or anything else you can load.
 
-One prompt, pasted into Claude Code with the [dltHub AI Workbench](https://github.com/dlt-hub/dlthub-ai-harness), takes you from raw data to a 17-slide app deployed on dltHub with a link you can share:
+One prompt, pasted into your coding agent, sets up the [dltHub AI Workbench](https://github.com/dlt-hub/dlthub-ai-harness) and takes you from raw data to a 17-slide app deployed on dltHub with a link you can share:
 
 1. **Ingest** your source with dlt, with a privacy filter that runs before anything is stored.
 2. **Model** it: questions → ontology → a canonical data model.
@@ -26,33 +26,24 @@ You don't get to pick.
 ## What you need
 
 - Python with [uv](https://docs.astral.sh/uv/)
-- [Claude Code](https://docs.claude.com/en/docs/claude-code)
+- A coding agent that can run terminal commands. The dltHub AI Workbench supports Claude Code, Cursor, Codex and Cortex Code; others may work.
 - A free [dltHub](https://app.dlthub.com) account
 - Your data: API access or an export file. No data? Add "demo" to the prompt for emulated data (fun, but not eligible for the competition).
 
 ## Setup
 
-Set up the workspace in your terminal **before** you start Claude. Skills and the workspace MCP server load only when Claude starts, so anything installed mid-session is invisible until a restart.
+1. Make an empty folder and open your coding agent **inside it** (not in a parent folder):
 
-```bash
-mkdir wrapped && cd wrapped
-uvx dlthub-init@latest --agent claude
-uv run dlthub --non-interactive ai toolkit install transformations
-uv run dlthub --non-interactive ai toolkit install data-exploration
-uv run dlthub --non-interactive ai toolkit install dlthub-platform
-# plus ONE ingest toolkit:
-uv run dlthub --non-interactive ai toolkit install rest-api-pipeline      # APIs (Strava, GitHub, Spotify...)
-# uv run dlthub --non-interactive ai toolkit install filesystem-pipeline  # files/exports (Garmin export, Takeout, Claude Code logs, CSV)
-# uv run dlthub --non-interactive ai toolkit install sql-database-pipeline
-```
+   ```bash
+   mkdir wrapped && cd wrapped
+   ```
 
-Then:
+2. Open [`PROMPT.md`](PROMPT.md) (or the raw [`prompt.txt`](prompt.txt)), fill in the two lines at the top, and paste it into your agent.
+3. The agent sets up the workspace itself: it installs the dltHub AI Workbench for your agent and the toolkits your source needs.
+4. Skills and the workspace MCP server only load when the agent starts. So after setup the agent asks you to **restart it in the same folder and paste the prompt again**. The second time it sees the setup is done and starts building. (Cursor: also enable the `dlt-workspace-mcp` server in Cursor Settings → MCP.)
+5. When the agent needs credentials, it tells you which file to put them in. **Never paste credentials into the chat.**
 
-1. Start Claude **inside** that folder (`claude` in `wrapped/`), not in a parent folder.
-2. Open [`PROMPT.md`](PROMPT.md) (or the raw [`prompt.txt`](prompt.txt)), fill in the two lines at the top, and paste it.
-3. When Claude asks for credentials, it tells you which file to put them in. **Never paste credentials into the chat.**
-
-Expect an afternoon. The agent stops at a few points to ask you to confirm a decision.
+Expect an afternoon. The agent stops only for credentials, your dltHub workspace, and anything that spends budget.
 
 ## Privacy
 

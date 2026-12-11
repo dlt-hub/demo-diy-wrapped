@@ -15,4 +15,6 @@ labels: friction
 
 **Did you get a working app in the end?** yes / no / with workarounds
 
-**Claude Code version / dlthub version** (`claude --version`, `uv run dlthub --version`):
+**Coding agent and version** (e.g. Claude Code 2.x, Cursor, Codex):
+
+**dlthub version** (`uv run dlthub --version`):

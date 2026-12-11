@@ -4,10 +4,25 @@ My data source: [FILL IN — e.g. "my Strava activities (API)", "my GitHub accou
 My dltHub workspace: wrapped-[YOURNAME]
 
 ====================================================================
+STEP 0 — SET UP THE WORKSPACE (run this first, every time)
+====================================================================
+Skills, rules and the workspace MCP server load only when you (the agent) start. So setup happens in one session and the build in the next.
+
+1. Run `uv run dlthub ai status` in this folder. If the skills `setup-secrets`, `annotate-sources`, `build-notebook` and `setup-runtime` are available to you, setup is done: skip to HOW TO WORK and STEP 1.
+2. Otherwise set it up. Work in the current folder; if it isn't empty or sits inside a git repo, stop and ask me to open you in an empty folder.
+   - If `uv` is missing, tell me how to install it (https://docs.astral.sh/uv/) and stop.
+   - `uvx dlthub-init@latest --agent <you>`, where `<you>` is `claude`, `cursor`, `codex` or `cortex`, whichever you are. If you are none of these, use the closest one and tell me.
+   - `uv run dlthub --non-interactive ai toolkit install transformations`
+   - `uv run dlthub --non-interactive ai toolkit install data-exploration`
+   - `uv run dlthub --non-interactive ai toolkit install dlthub-platform`
+   - Plus ONE ingest toolkit for my source: `rest-api-pipeline` (APIs: Strava, GitHub, Spotify...), `filesystem-pipeline` (files and exports: Garmin export, Takeout, Claude Code logs, CSV) or `sql-database-pipeline`.
+3. Then STOP and tell me, in one short message: "Setup done. Quit me, start me again in this folder, and paste the same prompt." If you are Cursor, add: "Also enable the dlt-workspace-mcp server in Cursor Settings → MCP." Do not start STEP 1 in this session.
+
+====================================================================
 HOW TO WORK (READ FIRST)
 ====================================================================
 - Use the dltHub AI Workbench toolkits and their skills for every stage. Each toolkit's workflow rule says which skill comes next. Follow it, using the skill names below.
-- Check first: run `uv run dlthub ai status` and confirm the skills `setup-secrets`, `annotate-sources`, `build-notebook` and `setup-runtime` are available to you. If any are missing, STOP and tell me to quit and restart Claude in this folder. Do NOT read SKILL.md files and imitate them by hand.
+- Do NOT read SKILL.md files and imitate them by hand. If a skill you need isn't available to you, go back to STEP 0.
 - Run with as few stops as possible. Skills ask for confirmation at several points (plans, sample runs, ontology, CDM, transformation summary). The answers are in this prompt: make the call, write it down in the file the skill produces (plan, ontology, CDM notes) as "decided from prompt", and continue. Stop and ask me ONLY for:
   1. credentials I have to enter myself,
   2. picking or creating the dltHub workspace/organization,
