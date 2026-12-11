@@ -159,7 +159,14 @@ Slides:
   13. Something Funny (evidence, highlighted JSON evidence slip SVG): funniest anomaly + data-quality quirks from `ingest_quality`.
   14. Final Verdict (poster): full-stage banner, auditable 0–10 SQL score, top 3 exhibits, gift/bounty.
   15. Christmas Wish (cinema): a warm, playful wish for 2027.
-  16. Your Wrapped Card (share, 2 columns): left, headline, privacy guarantee, quip, `Download 1080×1920 PNG` button + `Inspect SQL`; right, a 9:16 canvas preview at `height: min(630px, 73vh)`. Card footer: the live app link + `tag dltHub to enter`. Auto-size footer text so a ~95-character link fits.
+  16. Your Wrapped Card (share, 2 columns): left, headline, privacy guarantee, quip, `Download 1080×1920 PNG` button + `Inspect SQL`; right, a 9:16 canvas preview at `height: min(630px, 73vh)`. The card is a collectible pixel-art game card, simple and flat:
+      - Top row: two chips. Left `#<total rows or events, live SQL> · 2026`. Right, a rarity from the slide 14 score: 0–4 `common`, 5–7 `rare`, 8–9 `epic`, 10 `legendary`.
+      - Hero: one original 8-bit Christmas character in a framed box, drawn on the canvas as a 16×16 pixel grid with `fillRect` (no images, no emoji, `imageSmoothingEnabled = false`, integer scale). Pick the character from the data's personality: an elf, a snowman, a reindeer, a gingerbread figure, a penguin in a Santa hat or a tiny Krampus. Blocky and chunky, at most 5 flat narrator-palette colours plus a dark outline, a flat shadow under its feet and a few pixel snowflakes. Blocky pixel style only; don't copy characters or textures from any existing game.
+      - Title block: `Your 2026 <source> personality`, then a 2–4 word archetype in `Inter 900` uppercase that the data earns, e.g. `THE MIDNIGHT REPEAT OFFENDER` or `THE AFTERNOON QUERY WHISPERER`.
+      - Three `+ trait` lines, each backed by a query (e.g. `+ Streak keeper`, `+ Night owl`, `+ Curious mind`).
+      - Stat line in `JetBrains Mono`: three live numbers, e.g. `17,818 plays · 9 PM peak · 54-day streak`.
+      - Footer: the live app link + `tag dltHub to enter`. Auto-size the footer text so a ~95-character link fits.
+      - Background: one vertical gradient in the narrator palette. No photos, no clutter. Readable as a phone screenshot.
   17. Enter the Competition (cinema, open-door visual):
       - Headline: `Enter the dltHub Wrapped competition`
       - Intro line (above the steps): `Optional. Your Wrapped is yours, and keeping it private is fine. To enter, you post it publicly: you help us spread the word, we give away credits.`
@@ -184,7 +191,7 @@ STEP 5 — CHECK, THEN DEPLOY (dlthub-platform toolkit)
 1. Pre-deploy check:
    - `uv run marimo check <app>.py`, then run the app headlessly. All 17 slides render, zero SQL errors, every slide reads CDM tables.
    - Zero privacy leaks: no `/Users/`, usernames, raw prompts, real repo names, GPS, addresses or anything medical. Zero UTC/local bugs. Zero SVG/SQL drift.
-   - Screenshots at 1440×900 of slides 1, 2, 3, 7, 8, 10, 14, 16, 17; fix clipping or unreadable text.
+   - Screenshots at 1440×900 of slides 1, 2, 3, 7, 8, 10, 14, 16, 17; fix clipping or unreadable text. On slide 16 the sprite must be crisp (no blur) and every number on the card must match its query.
    - Demo mode: stamps on slides 1, 2, 16 and the PNG; slide 17 shows the demo message.
    - Slide 17 shows the "optional, public post to enter" intro line, the three entry steps, dates, prize and community@dlthub.com.
 2. Deploy with `setup-runtime` → `prepare-deployment` → `deploy-workspace`:
