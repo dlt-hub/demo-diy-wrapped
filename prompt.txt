@@ -147,8 +147,9 @@ Slides:
   16. Your Wrapped Card (share, 2 columns): left, headline, privacy guarantee, quip, `Download 1080×1920 PNG` button + `Inspect SQL`; right, a 9:16 canvas preview at `height: min(630px, 73vh)`. Card footer: the live app link + `tag dltHub to enter`. Auto-size footer text so a ~95-character link fits.
   17. Enter the Competition (cinema, open-door visual):
       - Headline: `Enter the dltHub Wrapped competition`
+      - Intro line (above the steps): `Optional. Your Wrapped is yours, and keeping it private is fine. To enter, you post it publicly: you help us spread the word, we give away credits.`
       - Steps:
-        1. Share your Wrapped app link publicly. Only the live dltHub app link counts as an entry.
+        1. Post your Wrapped app link publicly. Only the live dltHub app link counts as an entry.
         2. Tag dltHub on LinkedIn, X or Reddit, so we can see it.
         3. Posting somewhere else? Flag it to us in the dltHub community Slack or email community@dlthub.com.
       - Small print: `Open Dec 15 – Jan 6. 1,000 in dltHub credits: 500 for the winner, 100 each for 5 runner-ups. Entries are reviewed by the dltHub team. Demo data is not eligible.`
@@ -170,7 +171,7 @@ STEP 5 — CHECK, THEN DEPLOY (dlthub-platform toolkit)
    - Zero privacy leaks: no `/Users/`, usernames, raw prompts, real repo names, GPS, addresses or anything medical. Zero UTC/local bugs. Zero SVG/SQL drift.
    - Screenshots at 1440×900 of slides 1, 2, 3, 7, 8, 10, 14, 16, 17; fix clipping or unreadable text.
    - Demo mode: stamps on slides 1, 2, 16 and the PNG; slide 17 shows the demo message.
-   - Slide 17 shows the three entry steps, dates, prize and community@dlthub.com.
+   - Slide 17 shows the "optional, public post to enter" intro line, the three entry steps, dates, prize and community@dlthub.com.
 2. Deploy with `setup-runtime` → `prepare-deployment` → `deploy-workspace`:
    - Workspace: `wrapped-[YOURNAME]`. Run `uv run dlthub workspace list` and show me the workspaces by name AND organization before connecting or creating. Many orgs have a workspace called `playground`, and `--create` uses whatever `[runtime] organization_id` points at.
    - Destination: the code already uses `playground`, which the platform provides. Do not add MotherDuck or other credentials, and do not copy write credentials into the `access` profile. With `playground` the app needs no credentials. If the toolkit suggests a production destination, keep `playground`.

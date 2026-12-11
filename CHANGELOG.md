@@ -10,4 +10,5 @@ First public version, rewritten after the dltHub team hackathon on 2026-12-10.
 - One named `playground` destination for raw data and the model, locally and on dltHub.
 - A privacy filter that runs inside the pipeline, before load.
 - Narrator rolled with a real random number.
+- Slide 17 says entering is optional and means posting your Wrapped publicly.
 - Deploy steps match the dlthub-platform toolkit: `setup-runtime` → `prepare-deployment` → `deploy-workspace`.

@@ -58,9 +58,20 @@ Expect an afternoon. The agent stops at a few points to ask you to confirm a dec
 
 The prompt tells the agent to filter data **before** it lands in the database: no message or prompt text, no file paths, no GPS, no addresses, no real repo or client names, no secrets. Places show at most a city or a category. Health data shows only as trends, and nothing medical goes on a slide. Check what your app shows before you share the link.
 
-## The competition
+## The competition (optional)
 
-Open Dec 15, 2026 – Jan 6, 2027. Share your live dltHub app link publicly and tag dltHub on LinkedIn, X or Reddit (or flag it in the dltHub community Slack, or at community@dlthub.com). 1,000 in dltHub credits for the best entries, reviewed by the dltHub team. Only real data is eligible. Full rules: https://dlthub.com/blog/2027-wrapped
+You don't have to share anything. Build your Wrapped, keep it to yourself, delete it after the holidays: that's completely fine, and the prompt and the tools are free to use either way.
+
+The competition is the marketing part, and we'd rather say that plainly. We're a small team, and the best advertising we can get is people showing what they built. So the deal is: **to enter, you post your Wrapped publicly**, and in return we give away dltHub credits. If you don't want your data or your name out there, just skip it.
+
+To enter:
+
+1. Post your live dltHub app link publicly, on LinkedIn, X, Reddit or your own blog. Only the live app link counts as an entry, not a screenshot.
+2. Tag dltHub so we see it. Posted somewhere we can't see? Tell us in the dltHub community Slack or at community@dlthub.com.
+
+Open Dec 15, 2026 – Jan 6, 2027. 1,000 in dltHub credits for the best entries, reviewed by the dltHub team. Real data only: demo Wrappeds are fun but can't enter. Full rules: https://dlthub.com/blog/2027-wrapped
+
+Thanks if you do. It genuinely helps.
 
 ## Something broke?
 
