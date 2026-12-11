@@ -10,6 +10,6 @@ First public version, rewritten after the dltHub team hackathon on 2026-12-10.
 - One named `playground` destination for raw data and the model, locally and on dltHub.
 - A privacy filter that runs inside the pipeline, before load.
 - Narrator rolled with a real random number.
-- Slide 16 share card is a collectible pixel-art game card: an original 8-bit Christmas character, a data-earned personality title, three traits, three live stats and a rarity from the verdict score.
+- Slide 16 share card is a collectible pixel-art game card: an original 8-bit Christmas character, the name `dltHub <Source> Wrapped` (e.g. `dltHub Spotify Wrapped`), a data-earned archetype, three traits, three live stats and a rarity from the verdict score.
 - Slide 17 says entering is optional and means posting your Wrapped publicly.
 - Deploy steps match the dlthub-platform toolkit: `setup-runtime` → `prepare-deployment` → `deploy-workspace`.
